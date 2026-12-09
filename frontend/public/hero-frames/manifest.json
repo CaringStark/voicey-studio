@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "frameCount": 96,
+  "fps": 24,
+  "width": 1280,
+  "height": 720,
+  "ext": "webp",
+  "pattern": "frame_{index}.webp",
+  "pad": 4,
+  "poster": "frame_0001.webp",
+  "totalBytes": 1782006,
+  "generatedAt": "2026-12-07T19:30:18.931Z"
+}

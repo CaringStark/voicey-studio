@@ -1,0 +1,330 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Voicey Neural Audio Studio — Dual Liquid Glass Tokens (Frost & Obsidian)
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Apple Frost Light Palette */
+  --color-bg:             #F5F5F7;
+  --color-surface:        #FFFFFF;
+  --color-surface-muted:  #ECEEF2;
+  --color-surface-hover:  #E2E5EC;
+
+  --color-text:           #1D1D1F;
+  --color-text-secondary: #5C5F66;
+  --color-text-tertiary:  #6E7382;
+
+  --color-border:         #D2D2D7;
+  --color-border-strong:  #B8B8C0;
+
+  --color-primary:        #005AB3;
+  --color-primary-hover:  #004A94;
+  --color-primary-soft:   #E5F1FF;
+  --color-system-blue:    #0A84FF;
+  --color-focus:          #0A84FF;
+
+  --color-success:        #16803C;
+  --color-success-soft:   #EAF7EE;
+  --color-warning:        #B7791F;
+  --color-warning-soft:   #FFF7E6;
+  --color-danger:         #C93636;
+  --color-danger-soft:    #FDECEC;
+
+  /* Liquid Glass Materials (Frost) */
+  --glass-nav-bg:         rgba(255, 255, 255, 0.78);
+  --glass-card-bg:        linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.70) 100%);
+  --glass-featured-bg:    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.86) 100%);
+  --glass-inner-bg:       linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 250, 253, 0.68) 100%);
+  --glass-pill-bg:        rgba(255, 255, 255, 0.76);
+  --glass-segment-bg:     #FFFFFF;
+  --glass-border:         rgba(0, 0, 0, 0.08);
+  --glass-featured-border: rgba(10, 132, 255, 0.32);
+  --glass-highlight:      rgba(255, 255, 255, 0.95);
+  --glass-shadow:         0 20px 44px -14px rgba(15, 23, 42, 0.09);
+  --glass-popover-bg:     linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 252, 0.94) 100%);
+  --backdrop-scrim:       rgba(15, 23, 42, 0.16);
+
+  --atmosphere-bg:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(210, 224, 248, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 60%, rgba(220, 230, 244, 0.38) 0%, transparent 72%),
+    #F5F5F7;
+
+  /* Border radius */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+
+  /* Spacing */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Shadows */
+  --shadow-popover: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-dialog:  0 24px 56px rgba(15, 23, 42, 0.16);
+
+  /* Motion */
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in:     cubic-bezier(0.4, 0, 1, 1);
+}
+
+:root.dark,
+[data-theme="obsidian"] {
+  color-scheme: dark;
+
+  /* Obsidian Studio Dark Palette */
+  --color-bg:             #090A0F;
+  --color-surface:        #12151E;
+  --color-surface-muted:  #181C28;
+  --color-surface-hover:  #222736;
+
+  --color-text:           #F5F5F7;
+  --color-text-secondary: #989CA8;
+  --color-text-tertiary:  #7C8292;
+
+  --color-border:         #2C3140;
+  --color-border-strong:  #3B4256;
+
+  --color-primary:        #005AB3;
+  --color-primary-hover:  #0A6ED1;
+  --color-primary-soft:   rgba(10, 132, 255, 0.16);
+  --color-system-blue:    #0A84FF;
+  --color-focus:          #0A84FF;
+
+  --color-success:        #30D158;
+  --color-success-soft:   rgba(48, 209, 88, 0.14);
+  --color-warning:        #FFD60A;
+  --color-warning-soft:   rgba(255, 214, 10, 0.14);
+  --color-danger:         #FF453A;
+  --color-danger-soft:    rgba(255, 69, 58, 0.15);
+
+  /* Liquid Glass Materials (Obsidian) */
+  --glass-nav-bg:         rgba(18, 22, 32, 0.74);
+  --glass-card-bg:        linear-gradient(180deg, rgba(24, 29, 42, 0.68) 0%, rgba(14, 17, 26, 0.56) 100%);
+  --glass-featured-bg:    linear-gradient(180deg, rgba(30, 38, 56, 0.78) 0%, rgba(16, 21, 33, 0.66) 100%);
+  --glass-inner-bg:       linear-gradient(180deg, rgba(30, 35, 50, 0.54) 0%, rgba(20, 23, 34, 0.46) 100%);
+  --glass-pill-bg:        rgba(255, 255, 255, 0.07);
+  --glass-segment-bg:     linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.09) 100%);
+  --glass-border:         rgba(255, 255, 255, 0.09);
+  --glass-featured-border: rgba(255, 255, 255, 0.20);
+  --glass-highlight:      rgba(255, 255, 255, 0.18);
+  --glass-shadow:         0 24px 48px -12px rgba(0, 0, 0, 0.55);
+  --glass-popover-bg:     linear-gradient(180deg, rgba(22, 27, 40, 0.94) 0%, rgba(13, 16, 25, 0.92) 100%);
+  --backdrop-scrim:       rgba(5, 7, 12, 0.44);
+
+  --atmosphere-bg:
+    radial-gradient(ellipse 70% 42% at 50% 0%, rgba(26, 42, 76, 0.34) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 40% at 82% 55%, rgba(18, 30, 54, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 35% at 15% 85%, rgba(20, 32, 56, 0.20) 0%, transparent 75%),
+    #090A0F;
+
+  --shadow-popover: 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+  --shadow-dialog:  0 28px 64px -12px rgba(0, 0, 0, 0.72);
+}
+
+/* ─────────────────────────────────────────────
+   Base Reset & Cupertino Typography
+   ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+               'Inter', 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.5;
+  overscroll-behavior: none;
+}
+
+button,
+a,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+[role="tab"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────────────────────────
+   Liquid Glass Surface Utilities
+   ───────────────────────────────────────────── */
+.voicey-atmosphere {
+  background: var(--atmosphere-bg);
+}
+
+.voicey-glass-nav {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
+}
+
+.voicey-glass-card {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: var(--glass-card-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
+}
+
+.voicey-glass-featured {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: var(--glass-featured-bg);
+  border: 1px solid var(--glass-featured-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--glass-shadow);
+}
+
+.voicey-glass-inner {
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  background: var(--glass-inner-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.voicey-glass-pill {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  background: var(--glass-pill-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
+}
+
+.voicey-glass-popover {
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  background: var(--glass-popover-bg);
+  border: 1px solid var(--glass-featured-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), var(--shadow-dialog);
+}
+
+.voicey-segment-active {
+  background: var(--glass-segment-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 0 var(--glass-highlight), 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .voicey-hover-lift {
+    transition: transform 200ms var(--ease-out), border-color 200ms ease;
+  }
+  .voicey-hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-featured-border);
+  }
+}
+
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar-anim {
+  transform-origin: center;
+  animation: wavePulse 1.4s ease-in-out infinite;
+}
+
+/* ─────────────────────────────────────────────
+   Focus Ring & Theme Browser Surfaces
+   ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: rgba(10, 132, 255, 0.25);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+input[type="range"] {
+  accent-color: var(--color-primary);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─────────────────────────────────────────────
+   Motion: Respect reduced-motion preferences
+   ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.page-enter {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
