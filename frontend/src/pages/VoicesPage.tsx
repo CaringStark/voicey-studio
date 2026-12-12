@@ -1,0 +1,420 @@
+import React, { useRef, useState } from 'react';
+import { Flag, Mic, Pause, Play, Plus, ShieldCheck, Sparkles, Trash2 } from 'lucide-react';
+import { ReportAudioModal } from '../components/audio/ReportAudioModal';
+import { ConfirmDialog } from '../components/common/ConfirmDialog';
+import { ConsentModal } from '../components/voice/ConsentModal';
+import { PresetSwipeDeck } from '../components/voice/PresetSwipeDeck';
+import { useIsLocalEngine } from '../stores/useRuntimeStore';
+import { useSingleAudioPreview } from '../hooks/useSingleAudioPreview';
+import { apiService } from '../services/api';
+import { useAppStore } from '../stores/useAppStore';
+import { useToastStore } from '../stores/useToastStore';
+import type { VoiceProfile } from '../types';
+
+function getInitials(name: string): string {
+  return (
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase() || 'VC'
+  );
+}
+
+const VoiceCard: React.FC<{
+  voice: VoiceProfile;
+  isActive: boolean;
+  onSelect: () => void;
+  onDelete?: () => void;
+  onReport?: () => void;
+}> = ({ voice, isActive, onSelect, onDelete, onReport }) => {
+  const [previewPlaying, setPreviewPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const audioSrc = voice.audio_url || apiService.getVoiceAudioUrl(voice.id);
+  const previewAvailable = voice.preview_available !== false;
+
+  const togglePreview = () => {
+    if (!audioRef.current) return;
+    if (previewPlaying) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setPreviewPlaying(false);
+    } else {
+      void audioRef.current
+        .play()
+        .then(() => setPreviewPlaying(true))
+        .catch(() => setPreviewPlaying(false));
+    }
+  };
+
+  return (
+    <article
+      className={[
+        'rounded-[20px] p-5 flex flex-col justify-between gap-4 transition-all',
+        isActive ? 'voicey-glass-featured' : 'voicey-glass-card',
+      ].join(' ')}
+    >
+      <audio
+        ref={audioRef}
+        src={audioSrc}
+        onEnded={() => setPreviewPlaying(false)}
+        onError={() => setPreviewPlaying(false)}
+        preload="none"
+      />
+
+      <div className="space-y-3">
+        <div className="flex items-start gap-3">
+          <div
+            className={[
+              'w-11 h-11 rounded-full flex items-center justify-center text-xs font-semibold shrink-0',
+              isActive
+                ? 'bg-(--color-system-blue) text-white'
+                : 'bg-(--color-primary-soft) border border-(--color-system-blue)/30 text-(--color-system-blue)',
+            ].join(' ')}
+          >
+            {getInitials(voice.name)}
+          </div>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="text-sm font-semibold text-(--color-text) truncate" title={voice.name}>
+                {voice.name}
+              </h4>
+              {isActive && (
+                <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-(--color-system-blue)/20 border border-(--color-system-blue)/35 text-(--color-system-blue)">
+                  Active
+                </span>
+              )}
+            </div>
+            <p className="font-mono-tabular text-xs text-(--color-text-secondary) mt-0.5">
+              {voice.language} · {voice.duration_seconds.toFixed(1)}s sample
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <span className="voicey-glass-pill inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full text-(--color-text-secondary)">
+            <Mic className="w-3 h-3 text-(--color-system-blue)" />
+            <span>{voice.is_preset ? 'Studio Preset' : 'Cloned Voice'}</span>
+          </span>
+          {voice.consent_acknowledged && (
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-(--color-success-soft) text-(--color-success)">
+              <ShieldCheck className="w-3 h-3" />
+              <span>Verified Consent</span>
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2 pt-3 border-t border-(--color-border)/50">
+        <button
+          type="button"
+          onClick={onSelect}
+          className={[
+            'flex-1 py-2 px-3 rounded-full text-xs font-medium transition-all cursor-pointer',
+            isActive
+              ? 'bg-(--color-primary) text-white'
+              : 'voicey-glass-pill text-(--color-text) hover:opacity-90',
+          ].join(' ')}
+        >
+          {isActive ? 'Selected in Studio' : 'Use Voice'}
+        </button>
+
+        <button
+          type="button"
+          onClick={togglePreview}
+          disabled={!previewAvailable}
+          aria-label={previewPlaying ? 'Stop preview' : 'Preview voice'}
+          className={[
+            'w-9 h-9 rounded-full flex items-center justify-center transition-all shrink-0 cursor-pointer disabled:opacity-40',
+            previewPlaying
+              ? 'bg-(--color-system-blue) text-white'
+              : 'voicey-glass-pill text-(--color-text-secondary) hover:text-(--color-text)',
+          ].join(' ')}
+        >
+          {previewPlaying ? (
+            <Pause className="w-3.5 h-3.5" />
+          ) : (
+            <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
+          )}
+        </button>
+
+        {!voice.is_preset && onReport && (
+          <button
+            type="button"
+            onClick={onReport}
+            aria-label="Report voice"
+            title="Report cloned voice issue"
+            className="voicey-glass-pill w-9 h-9 rounded-full flex items-center justify-center text-(--color-text-secondary) hover:text-(--color-warning) transition-colors shrink-0 cursor-pointer"
+          >
+            <Flag className="w-3.5 h-3.5" />
+          </button>
+        )}
+
+        {!voice.is_preset && onDelete && (
+          <button
+            type="button"
+            onClick={onDelete}
+            aria-label="Delete voice"
+            title="Delete cloned voice profile"
+            className="voicey-glass-pill w-9 h-9 rounded-full flex items-center justify-center text-(--color-text-secondary) hover:text-(--color-danger) transition-colors shrink-0 cursor-pointer"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        )}
+      </div>
+    </article>
+  );
+};
+
+export const VoicesPage: React.FC = () => {
+  const isLocalEngine = useIsLocalEngine();
+  const {
+    voices,
+    selectedVoiceId,
+    setSelectedVoiceId,
+    deleteVoice,
+    presetSpeakers,
+    selectedPresetSpeaker,
+    setSelectedPresetSpeaker,
+    setSynthesisMode,
+    setActiveTab,
+  } = useAppStore();
+  const { showToast } = useToastStore();
+  const { playingId: playingPresetId, toggle: togglePresetAudio } = useSingleAudioPreview();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleTogglePresetPreview = (preset: { id: string; name: string; previewUrl?: string }) => {
+    if (!preset.previewUrl) return;
+    togglePresetAudio(preset.id, preset.previewUrl, () => {
+      showToast({
+        type: 'info',
+        title: 'Preview Not Found',
+        message: `Audio preview for ${preset.name} is not bundled yet.`,
+      });
+    });
+  };
+  const [pendingDeleteVoice, setPendingDeleteVoice] = useState<VoiceProfile | null>(null);
+  const [isDeletingVoice, setIsDeletingVoice] = useState(false);
+  const [pendingReportVoice, setPendingReportVoice] = useState<VoiceProfile | null>(null);
+
+  const handleConfirmDeleteVoice = async () => {
+    if (!pendingDeleteVoice) return;
+    setIsDeletingVoice(true);
+    try {
+      await deleteVoice(pendingDeleteVoice.id);
+      showToast({
+        type: 'success',
+        title: 'Voice Profile Deleted',
+        message: `Removed "${pendingDeleteVoice.name}".`,
+      });
+      setPendingDeleteVoice(null);
+    } catch (err) {
+      showToast({
+        type: 'error',
+        title: 'Could not delete voice',
+        message: err instanceof Error ? err.message : 'Please try again.',
+      });
+    } finally {
+      setIsDeletingVoice(false);
+    }
+  };
+
+  return (
+    <div className="w-full px-4 sm:px-8 py-5 sm:py-8 max-w-6xl mx-auto space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-(--color-border)/50">
+        <div>
+          <h3 className="text-[20px] font-semibold tracking-tight text-(--color-text)">
+            Voice Library
+          </h3>
+          <p className="text-xs sm:text-sm text-(--color-text-secondary) mt-0.5">
+            {voices.length} cloned profile{voices.length !== 1 ? 's' : ''}
+            {!isLocalEngine ? ` · ${presetSpeakers.length} built-in preset speakers` : ''}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className="rounded-full bg-(--color-primary) hover:bg-(--color-primary-hover) text-white px-4 py-2 text-xs font-medium inline-flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Clone Voice</span>
+        </button>
+      </div>
+
+      {/* Cloned Voices Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        {voices.map((v) => (
+          <VoiceCard
+            key={v.id}
+            voice={v}
+            isActive={selectedVoiceId === v.id}
+            onSelect={() => {
+              setSelectedVoiceId(v.id);
+              setSynthesisMode('voice_clone');
+              setActiveTab('generate');
+            }}
+            onDelete={() => setPendingDeleteVoice(v)}
+            onReport={!isLocalEngine ? () => setPendingReportVoice(v) : undefined}
+          />
+        ))}
+
+        {/* Add Voice Card */}
+        <button
+          type="button"
+          onClick={() => setIsModalOpen(true)}
+          className="voicey-glass-inner rounded-[20px] border border-dashed border-(--color-border-strong) hover:border-(--color-system-blue) p-6 flex flex-col items-center justify-center text-center gap-3 transition-all group min-h-43.75 cursor-pointer"
+        >
+          <div className="w-10 h-10 rounded-full voicey-glass-pill flex items-center justify-center text-(--color-system-blue) group-hover:scale-105 transition-transform">
+            <Plus className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="text-xs font-semibold text-(--color-text)">Clone a New Voice</div>
+            <p className="text-xs text-(--color-text-secondary) mt-1 max-w-55">
+              Upload or record 3–30 seconds of speech with optional Whisper auto-transcribe.
+            </p>
+          </div>
+        </button>
+      </div>
+
+      {/* Cloud Preset Speakers */}
+      {!isLocalEngine && (
+        <section className="space-y-4">
+          <div>
+            <h4 className="text-sm font-semibold text-(--color-text)">
+              Included Cloud Preset Speakers
+            </h4>
+            <p className="text-xs text-(--color-text-secondary) mt-0.5">
+              Zero upload needed — ready across all 10 languages in Preset Voices mode.
+            </p>
+          </div>
+
+          {/* Mobile Only: Overlaid In-Place Swipeable Card Stack */}
+          <PresetSwipeDeck
+            presets={presetSpeakers}
+            selectedPresetId={selectedPresetSpeaker}
+            playingPresetId={playingPresetId}
+            onTogglePreview={handleTogglePresetPreview}
+            onUsePreset={(presetId) => {
+              setSelectedPresetSpeaker(presetId);
+              setSynthesisMode('custom_voice');
+              setActiveTab('generate');
+            }}
+          />
+
+          {/* Desktop & Tablet: Clean Multi-Column Grid */}
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {presetSpeakers.map((preset) => {
+              const active = selectedPresetSpeaker === preset.id;
+              const previewPlaying = playingPresetId === preset.id;
+              return (
+                <div
+                  key={preset.id}
+                  className={[
+                    'rounded-2xl p-4 flex items-center justify-between gap-3 transition-all',
+                    active ? 'voicey-glass-featured' : 'voicey-glass-inner',
+                  ].join(' ')}
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-(--color-text) truncate">
+                      {preset.name}
+                    </div>
+                    <div className="text-[11px] text-(--color-text-secondary) truncate mt-0.5">
+                      {preset.description}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {preset.previewUrl && (
+                      <button
+                        type="button"
+                        onClick={() => handleTogglePresetPreview(preset)}
+                        aria-label={previewPlaying ? `Pause ${preset.name} preview` : `Preview ${preset.name}`}
+                        title={`Preview ${preset.name}`}
+                        className={[
+                          'w-8 h-8 rounded-full flex items-center justify-center transition-all cursor-pointer',
+                          previewPlaying
+                            ? 'bg-(--color-system-blue) text-white'
+                            : 'voicey-glass-pill text-(--color-text-secondary) hover:text-(--color-text)',
+                        ].join(' ')}
+                      >
+                        {previewPlaying ? (
+                          <Pause className="w-3 h-3" />
+                        ) : (
+                          <Play className="w-3 h-3 ml-0.5 fill-current" />
+                        )}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedPresetSpeaker(preset.id);
+                        setSynthesisMode('custom_voice');
+                        setActiveTab('generate');
+                      }}
+                      className={[
+                        'rounded-full px-3 py-1.5 text-[11px] font-medium shrink-0 cursor-pointer',
+                        active
+                          ? 'bg-(--color-primary) text-white'
+                          : 'voicey-glass-pill text-(--color-text)',
+                      ].join(' ')}
+                    >
+                      Use
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Guidance */}
+      <details className="voicey-glass-inner rounded-[18px] p-4 sm:p-5">
+        <summary className="flex cursor-pointer items-center gap-2 text-xs sm:text-sm font-semibold text-(--color-text)">
+          <Sparkles className="w-4 h-4 text-(--color-system-blue)" />
+          <span>Tips for high-fidelity voice cloning</span>
+        </summary>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-(--color-text-secondary) pt-3 leading-relaxed">
+          <div>
+            <strong className="text-(--color-text) block mb-0.5">Quiet room</strong>
+            Record 5–12 seconds with minimal background noise, music, or room echo.
+          </div>
+          <div>
+            <strong className="text-(--color-text) block mb-0.5">Natural delivery</strong>
+            Speak at your normal pace. The neural acoustic encoder preserves timbre and rhythm.
+          </div>
+          <div>
+            <strong className="text-(--color-text) block mb-0.5">Explicit consent</strong>
+            Only upload recordings of yourself or speakers who granted permission.
+          </div>
+        </div>
+      </details>
+
+      <ConsentModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <ConfirmDialog
+        isOpen={pendingDeleteVoice !== null}
+        title={pendingDeleteVoice ? `Delete “${pendingDeleteVoice.name}”?` : 'Delete Voice Profile?'}
+        description="This deletes the cloned voice profile and its reference audio sample permanently. This action cannot be undone."
+        confirmLabel="Delete Voice"
+        isConfirming={isDeletingVoice}
+        onCancel={() => {
+          if (!isDeletingVoice) setPendingDeleteVoice(null);
+        }}
+        onConfirm={handleConfirmDeleteVoice}
+      />
+      {!isLocalEngine && (
+        <ReportAudioModal
+          isOpen={pendingReportVoice !== null}
+          targetVoiceId={pendingReportVoice?.id}
+          itemLabel={pendingReportVoice?.name || ''}
+          onClose={() => setPendingReportVoice(null)}
+        />
+      )}
+    </div>
+  );
+};
