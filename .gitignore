@@ -1,0 +1,14 @@
+# Dependencies & Build Artifacts
+**/node_modules/
+**/dist/
+**/.vite/
+**/.env*.local
+npm-debug.log*
+
+# Rust / Tauri
+**/target/
+**/gen/
+
+# OS
+.DS_Store
+Thumbs.db

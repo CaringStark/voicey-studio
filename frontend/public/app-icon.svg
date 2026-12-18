@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090A0F" />
+      <stop offset="100%" stop-color="#11182A" />
+    </linearGradient>
+    <radialGradient id="sapphireGlow" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bgGrad)" />
+  <rect width="512" height="512" rx="115" fill="url(#sapphireGlow)" />
+  <!-- Signature Microphone-i Glyph -->
+  <g fill="#0A84FF">
+    <!-- Condenser Capsule with left/right grille cutouts -->
+    <path
+      fill-rule="evenodd"
+      d="M256 84c-25.4 0-46 20.6-46 46v36c0 25.4 20.6 46 46 46s46-20.6 46-46v-36c0-25.4-20.6-46-46-46Zm-46 44h28a7 7 0 0 1 0 14h-28v-14Zm64 0h28v14h-28a7 7 0 0 1 0-14Zm-64 28h28a7 7 0 0 1 0 14h-28v-14Zm64 0h28v14h-28a7 7 0 0 1 0-14Z"
+    />
+    <!-- Cradle U-Bracket -->
+    <path
+      d="M192 152a12 12 0 0 1 12 12c0 28.7 23.3 52 52 52s52-23.3 52-52a12 12 0 1 1 24 0c0 42-34 76-76 76s-76-34-76-76a12 12 0 0 1 12-12Z"
+    />
+    <!-- Rounded pill stem of letter i -->
+    <rect x="218" y="256" width="76" height="172" rx="38" />
+  </g>
+</svg>
