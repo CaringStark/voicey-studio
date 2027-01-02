@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "frameCount": 96,
+  "fps": 24,
+  "width": 1600,
+  "height": 900,
+  "ext": "webp",
+  "pattern": "desktop/frame_{index}.webp",
+  "pad": 4,
+  "poster": "poster.webp",
+  "calm": "calm.webp",
+  "calmFrame": 81,
+  "mobile": {
+    "width": 624,
+    "height": 1352,
+    "ext": "webp",
+    "pattern": "mobile/frame_{index}.webp",
+    "pad": 4,
+    "poster": "poster-mobile.webp",
+    "calm": "calm-mobile.webp"
+  },
+  "desktopBytes": 2442990,
+  "mobileBytes": 1541980,
+  "posterBytes": 53898,
+  "calmBytes": 58310,
+  "totalBytes": 4097178,
+  "generatedAt": "2026-12-30T02:40:33.335602Z"
+}

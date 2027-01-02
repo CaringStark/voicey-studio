@@ -1,0 +1,36 @@
+# Voicey
+
+> Voicey is a neural audio studio for AI voice cloning, prompt-to-voice design, and multilingual text-to-speech. It runs in the browser at https://heyvoicey.com and as a Windows desktop app with local GPU acceleration.
+
+## Core facts
+- Voice cloning: upload or record 3-30 seconds of authorized speech; optional Whisper auto-transcription aligns the transcript.
+- Voice design: describe age, tone, and pacing in natural language to create a voice.
+- Preset speakers: 9 studio presets (Serena, Ryan, Vivian, Aiden, Dylan, Eric, Sohee, Ono Anna, Uncle Fu) with preview audio.
+- Languages: 10 — English, Chinese (Mandarin), Japanese, Korean, German, French, Spanish, Russian, Portuguese, Italian.
+- Output: 24 kHz WAV, MP3, or FLAC export in the browser or desktop app.
+- Script limit: 2,500 characters per cloud synthesis job.
+- Pricing: prepaid character packs (1 credit = 1 character), credits never expire. Starter 25,000 credits (NGN 2,500 / USD 2.00), Creator 100,000 credits (NGN 7,500 / USD 5.50), Agency 350,000 credits (NGN 25,000 / USD 17.50).
+- Free trial: 1,000 starter credits after email verification.
+- Failed cloud jobs refund reserved characters automatically.
+- Payment gateways: Squad, Bachs.io, NexaPay.
+- Desktop: Voicey Desktop runs offline on Windows with local CUDA acceleration.
+- Consent: only clone voices you own or have explicit written permission to use; impersonation and non-consensual cloning are prohibited.
+
+## Pages
+- [Home](https://heyvoicey.com/): product overview, showcase samples, how it works, and pricing.
+- [Terms of Service](https://heyvoicey.com/terms): acceptable use and voice consent obligations.
+- [Privacy Policy](https://heyvoicey.com/privacy): account data, private audio handling, and processors.
+- [Refund Policy](https://heyvoicey.com/refunds): prepaid credits, failed-job refunds, and disputes.
+
+## FAQ
+- What is Voicey? A neural audio studio that turns text into natural speech using preset speakers, prompt-designed voices, or clones of authorized voice clips.
+- How does voice cloning work? Upload 3-30 seconds of clear authorized speech; Voicey creates a private voice profile reusable in every synthesis job.
+- Which languages are supported? 10 languages: English, Chinese (Mandarin), Japanese, Korean, German, French, Spanish, Russian, Portuguese, and Italian.
+- How much does Voicey cost? Prepaid character packs: Starter 25,000 credits for NGN 2,500 (USD 2.00), Creator 100,000 credits for NGN 7,500 (USD 5.50), Agency 350,000 credits for NGN 25,000 (USD 17.50). Credits never expire.
+- Is there a free trial? Yes, 1,000 free starter credits after verifying your email address.
+- What happens if a synthesis job fails? Reserved characters are refunded automatically.
+- Can I use Voicey offline? Yes, Voicey Desktop runs locally on Windows with CUDA acceleration.
+- Is voice cloning legal? Only with ownership or explicit written consent; impersonation and non-consensual cloning are prohibited.
+
+## Contact
+- Support: support@heyvoicey.com
